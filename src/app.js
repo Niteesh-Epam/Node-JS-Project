@@ -1,17 +1,18 @@
 const express = require("express");
+
+const authenticate = require("./utils/authentication");
 // Create an instance of the Express application.
 // basically we are creating an instance of express application
 // we are creating a new server using express framework
 
 const app = express();
 
-console.log(app, "app");
-// function inside use is called as request handler function,
-// the first params is the route
-app.use("/", (req, res, next) => {
-  res.send("hello from  the server!");
+app.use("/hello", authenticate);
+
+app.get("/hello", (req, res) => {
+  res.send("Hello World");
 });
-// server is listening on port 3000
-app.listen(3000, () => {
-  console.log("Server is running on port 3000");
+
+app.listen(7777, () => {
+  console.log("Server is running on port 7777");
 });
